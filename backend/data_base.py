@@ -218,6 +218,7 @@ async def printing_crumbs_embedding_froentend(user_id):
                 "fact_embedding": row["fact_embedding"]
                 if row["fact_embedding"] else None,
             })
+        print(f"[crumbs] printing_crumbs_embedding_froentend: user={user_id} returned {len(results)} crumbs")
         return results
 
 async def printing_crumbs_embeddings(user_id,new_question_emb, new_fact_emb,threshold=0.8):
@@ -243,19 +244,21 @@ async def printing_crumbs_embeddings(user_id,new_question_emb, new_fact_emb,thre
 async def stroing_question(id, user_id, question, fact, topic, sub_topic, confidence):
 
     async with pool.acquire() as conn:
-        await conn.execute("""
+        result = await conn.execute("""
             INSERT INTO crumbs (id, user_id, question, fact, topic, sub_topic, confidence)
             VALUES ($1, $2, $3, $4, $5, $6, $7)
             ON CONFLICT (id) DO NOTHING
         """, id, user_id, question, fact, topic, sub_topic, confidence)
+        print(f"[crumbs] stroing_question: {result} | crumb_id={id} | user={user_id} | topic={topic} | sub_topic={sub_topic}")
 
 async def stroing_embedings(crumb_id, question_embedding, fact_embedding):
     async with pool.acquire() as conn:
-        await conn.execute("""
+        result = await conn.execute("""
             INSERT INTO embeddings (crumb_id, question_embedding, fact_embedding)
             VALUES ($1, $2, $3)
             ON CONFLICT (crumb_id) DO NOTHING
         """, crumb_id, str(question_embedding), str(fact_embedding))
+        print(f"[crumbs] stroing_embedings: {result} | crumb_id={crumb_id}")
 
 async def is_event_processed(event_id: str):
     async with pool.acquire() as conn:

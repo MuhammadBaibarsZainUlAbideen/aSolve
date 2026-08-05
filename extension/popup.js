@@ -3,17 +3,25 @@ import { addMessage } from './send_message.js';
 import { chatHistory } from './send_message.js';
 import { goPremiumOverlay } from './goPremimum_overly.js'
 import { addImage } from "./send_message.js";
-import { get_solve_endpoint} from "./solve_endpoint.js"
+import { get_solve_endpoint, setForceStore } from "./solve_endpoint.js"
 
 var solveBtn = document.getElementById("solve");
 var resultDiv = document.getElementById("result");
 var login = document.getElementById("LS");
 let redirect = document.getElementById("upgrade");
 const sendBtn = document.getElementById("sendBtn");
+const saveBtn = document.getElementById("saveBtn");
+let forceStoreEnabled = false;
 let coordinates = null;
 let fullAnswer = null;
 let overly = null;
 let croppedBase64 = null;
+
+saveBtn.addEventListener("click", () => {
+    forceStoreEnabled = !forceStoreEnabled;
+    setForceStore(forceStoreEnabled);
+    saveBtn.classList.toggle("active", forceStoreEnabled);
+});
 
 async function captureAndCropImage(coordinates) {
     return new Promise((resolve, reject) => {
@@ -226,7 +234,7 @@ redirect.onclick = async () => {
 
 async function callCheckout(token) {
     
-    const response = await fetch("https://api.asolve.me/create-session", {
+    const response = await fetch("http://localhost:8000/create-session", {
         method: "POST",
         headers: { "Authorization": `Bearer ${token}` }
     });
@@ -239,7 +247,7 @@ async function refreshAccessToken() {
     const result = await chrome.storage.local.get(["Refresh_token"]);
     const Refresh_token = result.Refresh_token;
     
-    const response = await fetch("https://api.asolve.me/refresh_token", {
+    const response = await fetch("http://localhost:8000/refresh_token", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ Refresh_token: Refresh_token })

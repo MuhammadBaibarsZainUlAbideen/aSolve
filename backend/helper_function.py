@@ -6,9 +6,11 @@ def to_blob(vector):
 
 async def stroing_question_and_embedding(user_id,Question, fact, topic, sub_topic, confidence,concept_embeding,fact_embeding):
     random_id = str(uuid.uuid4())
+    print(f"[crumbs] stroing_question_and_embedding | crumb_id={random_id} | user={user_id} | topic={topic} | sub_topic={sub_topic}")
     try:
         await stroing_question(random_id, user_id, Question, fact, topic, sub_topic, confidence)
         await stroing_embedings(random_id, concept_embeding, fact_embeding)
+        print(f"[crumbs] stroing_question_and_embedding: DONE crumb_id={random_id}")
     except Exception as e:
         print("Error storing data:", e)
         raise

@@ -2,6 +2,12 @@ import {sending_Refresh_token} from "./Refrsh_token.js"
 import { chatHistory } from './send_message.js';
 let streamingMessageDiv = null;
 
+export let forceStore = false;
+
+export function setForceStore(value) {
+    forceStore = value;
+}
+
 const chatBox = document.getElementById("chatBox");
 var solveBtn = document.getElementById("solve");
 const sendBtn = document.getElementById("sendBtn");
@@ -60,13 +66,13 @@ export async function get_solve_endpoint(request){
 }
 
 async function getdata(access_token,body){
-    let data =  await fetch("https://api.asolve.me/solve",{
+    let data =  await fetch("http://localhost:8000/solve",{
         method:"POST",
         headers: {
             "Content-Type": "application/json",
             "Authorization": `Bearer ${access_token}`
         },
-        body:JSON.stringify(body)
+        body:JSON.stringify({...body, force_store: forceStore})
 
     })
     let dataJsonConversion = await data_type(data)

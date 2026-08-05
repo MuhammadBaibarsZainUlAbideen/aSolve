@@ -1,6 +1,7 @@
 import { sending_Refresh_token } from './Refrsh_token.js'
 import { goPremiumOverlay } from './goPremimum_overly.js'
-import { get_solve_endpoint} from "./solve_endpoint.js"
+import { get_solve_endpoint, forceStore } from './solve_endpoint.js'
+import { getStoredCrumbs } from './getStoredCrumbs.js'
 
 const chatBox = document.getElementById("chatBox");
 const chatInput = document.getElementById("chatInput");
@@ -57,6 +58,16 @@ async function handleSend(){
     const text = chatInput.value.trim();
     if (!text) return;
 
+    const shouldForceSave = forceStore;
+    let beforeCount = null;
+    if (shouldForceSave) {
+        try {
+            const crumbs = await getStoredCrumbs();
+            beforeCount = crumbs ? crumbs.length : null;
+        } catch (e) {
+            beforeCount = null;
+        }
+    }
 
     addMessage("user", text);
 
@@ -67,16 +78,39 @@ async function handleSend(){
 
 
     const aiReply = await getAIResponse(text);
-    if (aiReply == "stream_true"){solveBtn.disabled = false;sendBtn.disabled = false;return}
+    if (aiReply == "stream_true"){
+        solveBtn.disabled = false;
+        sendBtn.disabled = false;
+        if (shouldForceSave) confirmForceSave(beforeCount);
+        return;
+    }
     if (aiReply !== null) {
         addMessage("ai", aiReply);
         solveBtn.disabled = false;
         sendBtn.disabled = false;
         chatHistory.push({ role: "assistant", content: aiReply });
-        
+        if (shouldForceSave) confirmForceSave(beforeCount);
     }
 
 };
+
+async function confirmForceSave(beforeCount){
+    if (beforeCount === null) return;
+    let afterCount = beforeCount;
+    for (let i = 0; i < 6; i++) {
+        await new Promise(res => setTimeout(res, 1400));
+        try {
+            const crumbs = await getStoredCrumbs();
+            afterCount = crumbs ? crumbs.length : afterCount;
+        } catch (e) {}
+        if (afterCount > beforeCount) break;
+    }
+    if (afterCount > beforeCount) {
+        showToast("Saved to knowledge base");
+    } else {
+        showToast("Not saved - is the backend updated?");
+    }
+}
 async function getAIResponse(input) {
 
     let apiResponse = await get_solve_endpoint( { action: "sendMessage", message: [input,chatHistory] })

@@ -7,6 +7,8 @@ let currentLevel = "topic";
 let selectedTopic = "";
 let selectedSubTopic = "";
 let editMode = false;
+let draggedItem = null;
+const dropTargetBar = document.getElementById("dropTargetBar");
 
 function getAvailableTopics() {
     return [...new Set(memoryData.map(x => x.topic))];
@@ -18,6 +20,94 @@ function getAvailableSubtopics(topic) {
             .filter(x => x.topic === topic)
             .map(x => x.sub_topic)
     )];
+}
+
+function renderDropTargets(targets, label, onDrop) {
+    console.log("[drag] renderDropTargets", label, targets);
+    dropTargetBar.innerHTML = "";
+
+    const labelEl = document.createElement("span");
+    labelEl.className = "drop-target-label";
+    labelEl.innerText = label;
+    dropTargetBar.appendChild(labelEl);
+
+    targets.forEach(target => {
+        const chip = document.createElement("div");
+        chip.className = "drop-target";
+        chip.innerText = target;
+
+        chip.addEventListener("dragover", (e) => {
+            e.preventDefault();
+            chip.classList.add("drag-over");
+        });
+        chip.addEventListener("dragleave", () => {
+            chip.classList.remove("drag-over");
+        });
+        chip.addEventListener("drop", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            chip.classList.remove("drag-over");
+            console.log("[drag] dropped on", target);
+            onDrop(target);
+        });
+
+        dropTargetBar.appendChild(chip);
+    });
+
+    dropTargetBar.classList.remove("hidden");
+}
+
+function hideDropTargets() {
+    dropTargetBar.classList.add("hidden");
+    dropTargetBar.innerHTML = "";
+}
+
+function showTopicDropTargets() {
+    const topics = getAvailableTopics();
+    renderDropTargets(topics, "Drop onto a topic:", async (target) => {
+        hideDropTargets();
+        if (!draggedItem || target === draggedItem.topic) return;
+        memoryData.forEach(item => {
+            if (item.topic === draggedItem.topic && item.sub_topic === draggedItem.subtopic) {
+                item.topic = target;
+            }
+        });
+        await editCrumbs({
+            "type": "subtopic",
+            "action": "move_to_topic",
+            "prevTopic": draggedItem.topic,
+            "subtopic": draggedItem.subtopic,
+            "newTopic": target
+        });
+        renderTopics();
+    });
+}
+
+function showFactDropTargets() {
+    const subtopics = getAvailableSubtopics(selectedTopic);
+    renderDropTargets(subtopics, "Drop onto a subtopic:", async (target) => {
+        hideDropTargets();
+        if (!draggedItem || target === draggedItem.subtopic) return;
+        const originalIndex = memoryData.findIndex(x =>
+            x.topic === draggedItem.topic &&
+            x.sub_topic === draggedItem.subtopic &&
+            x.question === draggedItem.question &&
+            x.fact === draggedItem.fact
+        );
+        if (originalIndex !== -1) {
+            memoryData[originalIndex].sub_topic = target;
+        }
+        await editCrumbs({
+            "type": "fact",
+            "action": "move_to_subtopic",
+            "prevTopic": draggedItem.topic,
+            "oldSubtopic": draggedItem.subtopic,
+            "newSubtopic": target,
+            "question": draggedItem.question,
+            "fact": draggedItem.fact
+        });
+        renderFacts();
+    });
 }
 gearBtn.onclick = () => {
     if (dropdown.style.display === "block") {
@@ -153,6 +243,18 @@ async function renderSubTopics() {
         }
 
         if (editMode) {
+            div.draggable = true;
+            div.addEventListener("dragstart", (e) => {
+                draggedItem = { kind: "subtopic", topic: selectedTopic, subtopic: sub };
+                e.dataTransfer.setData("text/plain", "subtopic");
+                e.dataTransfer.effectAllowed = "move";
+                console.log("[drag] subtopic dragstart", draggedItem);
+                setTimeout(showTopicDropTargets, 0);
+            });
+            div.addEventListener("dragend", () => {
+                draggedItem = null;
+                hideDropTargets();
+            });
             div.onclick = async () => {
                 selectedSubTopic = sub;
                 await renderFacts();
@@ -255,6 +357,18 @@ async function renderFacts() {
             `;
         }
         if (editMode){
+            div.draggable = true;
+            div.addEventListener("dragstart", (e) => {
+                draggedItem = { kind: "fact", topic: selectedTopic, subtopic: selectedSubTopic, question: f.question, fact: f.fact };
+                e.dataTransfer.setData("text/plain", "fact");
+                e.dataTransfer.effectAllowed = "move";
+                console.log("[drag] fact dragstart", draggedItem);
+                setTimeout(showFactDropTargets, 0);
+            });
+            div.addEventListener("dragend", () => {
+                draggedItem = null;
+                hideDropTargets();
+            });
             div.innerHTML = `
                 <b>${f.question}</b><br>
                 <small>${f.fact}</small>

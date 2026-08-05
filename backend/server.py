@@ -69,6 +69,7 @@ class Problem(BaseModel):
     message: str
     type:str
     history:list
+    force_store: bool = False
 class Geti(BaseModel):
     Auth: dict
 class RefreshTokenRequest(BaseModel):
@@ -77,14 +78,39 @@ class EditedCrumbs(BaseModel):
     message:dict
 
 
-async def extract_and_store_crumbs(user_id, problem_data, answer):
+async def store_raw_fallback(user_id, question, answer):
+    print(f"[crumbs] FALLBACK: storing raw Q&A for user {user_id}")
+    try:
+        Question_embedding, fact_embedding = await asyncio.gather(
+            embed(question),
+            embed(answer)
+        )
+        await stroing_question_and_embedding(
+            user_id, question, answer,
+            "Other", "General", 0.5,
+            Question_embedding, fact_embedding
+        )
+        print(f"[crumbs] FALLBACK: raw crumb stored for user {user_id}")
+    except Exception as e:
+        print(f"[crumbs] FALLBACK: FAILED to store raw crumb for user {user_id}: {e}")
+
+async def extract_and_store_crumbs(user_id, problem_data, answer, force_store=False):
+    print(f"[crumbs] extract_and_store_crumbs called | user={user_id} | type={problem_data.type} | force_store={force_store}")
     if problem_data.type == "image":
+        print("[crumbs] SKIPPED: type is image (images are never stored)")
         return
     data = await get_topics(user_id)
     final_topics =  ", ".join(item[1] for item in data)
     final_subtopics = ", ".join(item[0] for item in data)
 
-    
+    force_rules = ""
+    if force_store:
+        force_rules = """
+        - The user EXPLICITLY requested this message be saved to their knowledge base.
+        - You MUST set "Store" to "Yes".
+        - You MUST provide a real topic (never "Ignore").
+        - You MUST provide a Question and fact that capture the essence of the problem."""
+
     
     try:
         response = await client.chat.completions.create(
@@ -100,6 +126,7 @@ async def extract_and_store_crumbs(user_id, problem_data, answer):
         Return ONE JSON object in an array. No text outside JSON.
 
         Rules:
+        {force_rules}
         - If you think that the asked question {problem_data.message} is not important set Store to No
         - Brief answers only like 1 or 2 sentences, no backslashes
         - Keep: questions (correct spelling), definitions, formulas, mistakes
@@ -131,29 +158,38 @@ Answer:
         )
 
         crumbs_raw = response.choices[0].message.content
+        print(f"[crumbs] AI extraction response: {crumbs_raw}")
         try:
             crumbs = json.loads(crumbs_raw)
-            print(crumbs)
         except Exception as e:
+            print(f"[crumbs] FAILED to parse AI JSON ({e}); raw={crumbs_raw}")
+            if force_store:
+                await store_raw_fallback(user_id, problem_data.message, answer)
             return
 
-        if crumbs[0]["topic"].lower()  == "ignore" or crumbs[0]["Store"].lower() == "no":
-            return
+        if not force_store:
+            if crumbs[0]["topic"].lower()  == "ignore" or crumbs[0]["Store"].lower() == "no":
+                print(f"[crumbs] SKIPPED: AI decided not to store (topic={crumbs[0]['topic']}, Store={crumbs[0]['Store']})")
+                return
             
         Question_text, fact_text = await build_embedding_text(crumbs[0])
         Question_embedding, fact_embedding = await asyncio.gather(
             embed(Question_text),
             embed(fact_text)
         )
-        duplicate = await is_duplicate(user_id, Question_embedding,fact_embedding)
-        if duplicate:
-            print("nipe")
-            return
+        if not force_store:
+            duplicate = await is_duplicate(user_id, Question_embedding,fact_embedding)
+            if duplicate:
+                print("[crumbs] SKIPPED: duplicate detected (similarity >= 0.85)")
+                return
         
         await stroing_question_and_embedding(user_id,crumbs[0]["Question"],crumbs[0]["fact"],crumbs[0]["topic"],crumbs[0]["Sub-Topic"],crumbs[0]["confidence"],Question_embedding,fact_embedding)
-        
+        print(f"[crumbs] STORED crumb for user {user_id} | topic={crumbs[0]['topic']} | sub_topic={crumbs[0]['Sub-Topic']} | question={crumbs[0]['Question'][:60]}")
         return
     except Exception as e:
+        print(f"[crumbs] ERROR during extraction/storage: {e}")
+        if force_store:
+            await store_raw_fallback(user_id, problem_data.message, answer)
         return 
 
 
@@ -269,7 +305,8 @@ async def solve(problem_data:Problem, authorization:str= Header(None),background
             extract_and_store_crumbs,
             user_id,
             problem_data,
-            answer
+            answer,
+            problem_data.force_store
         )
 
         await increment_tries(user_id)

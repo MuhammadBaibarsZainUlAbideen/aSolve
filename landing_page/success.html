@@ -4,54 +4,80 @@
   <title>Payment Successful</title>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="butterflies.css">
   <style>
+    :root {
+      --clr-bg:          #FFF6E0;
+      --clr-surface:     #FFFDF4;
+      --clr-surface-2:   #FFEFC6;
+      --clr-border:      #1c1c1c;
+      --clr-accent:      #F5A623;
+      --clr-accent-dim:  rgba(245, 166, 35, 0.18);
+      --clr-text:        #2b2118;
+      --clr-text-muted:  #7d6a4c;
+      --r-lg:            22px;
+      --shadow-md:       4px 4px 0 rgba(28, 28, 28, 0.16);
+    }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-family: 'Zen Maru Gothic', 'Inter', sans-serif;
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #f5f4fb;
+      background: var(--clr-bg);
       padding: 2rem 1rem;
+      color: var(--clr-text);
     }
     .card {
       width: 100%;
       max-width: 400px;
-      background: #fff;
-      border-radius: 20px;
-      border: 1px solid #e8e7f5;
+      background: var(--clr-surface);
+      border-radius: var(--r-lg);
+      border: 2px solid var(--clr-border);
+      box-shadow: var(--shadow-md), 0 0 40px var(--clr-accent-dim);
       overflow: hidden;
       text-align: center;
     }
     .card-top {
-      background: #534AB7;
-      padding: 2.25rem 2rem 2rem;
+      background: var(--clr-surface-2);
+      border-bottom: 2px solid var(--clr-border);
+      padding: 2rem 2rem 1.75rem;
     }
+    .mascot {
+      display: block;
+      width: 128px;
+      height: auto;
+      margin: 0;
+    }
+    .card-top .mascot-stage { margin: 0 auto 1rem; }
     .icon-wrap {
       width: 64px;
       height: 64px;
       border-radius: 50%;
-      background: rgba(255,255,255,0.18);
+      background: var(--clr-accent);
+      border: 2px solid var(--clr-border);
+      box-shadow: 3px 3px 0 rgba(28, 28, 28, 0.16);
       display: flex;
       align-items: center;
       justify-content: center;
       margin: 0 auto 1.25rem;
     }
     .card-top h1 {
+      font-family: 'Mochiy Pop One', 'Zen Maru Gothic', sans-serif;
       font-size: 22px;
-      font-weight: 600;
-      color: #fff;
+      font-weight: 400;
+      color: var(--clr-text);
       margin-bottom: 0.4rem;
     }
     .card-top p {
       font-size: 14px;
-      color: rgba(255,255,255,0.75);
+      color: var(--clr-text-muted);
       line-height: 1.6;
     }
     .perks {
       padding: 1.5rem 2rem;
-      border-bottom: 1px solid #f0effe;
     }
     .perk {
       display: flex;
@@ -60,35 +86,39 @@
       padding: 8px 0;
     }
     .perk-dot {
-      width: 8px;
-      height: 8px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
-      background: #534AB7;
+      background: var(--clr-accent);
+      border: 1.5px solid var(--clr-border);
       flex-shrink: 0;
     }
     .perk span {
       font-size: 14px;
-      color: #444;
+      color: var(--clr-text);
     }
-
     .btn-primary {
       display: block;
-      width: 100%;
+      width: calc(100% - 4rem);
+      margin: 0 2rem 1.5rem;
       padding: 13px;
-      background: #534AB7;
-      color: #fff;
-      border: none;
-      border-radius: 10px;
+      background: var(--clr-accent);
+      color: var(--clr-text);
+      border: 2px solid var(--clr-border);
+      border-radius: 12px;
+      font-family: 'Mochiy Pop One', sans-serif;
       font-size: 15px;
-      font-weight: 500;
+      font-weight: 400;
       cursor: pointer;
       text-decoration: none;
-      transition: background 0.15s;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      box-shadow: 3px 3px 0 rgba(28, 28, 28, 0.16);
     }
-    .btn-primary:hover { background: #3C3489; }
+    .btn-primary:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 rgba(28, 28, 28, 0.16); }
+    .btn-primary:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 rgba(28, 28, 28, 0.16); }
     .note {
       font-size: 12px;
-      color: #999;
+      color: var(--clr-text-muted);
       margin-top: 12px;
     }
   </style>
@@ -97,9 +127,12 @@
   <div class="card">
 
     <div class="card-top">
+      <div class="mascot-stage md">
+        <img src="mascot-figure.svg" alt="aSolve mascot" class="mascot">
+      </div>
       <div class="icon-wrap">
         <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
-          <path d="M6 15L12 21L24 9" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M6 15L12 21L24 9" stroke="#2b2118" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
       <h1>You're all set!</h1>
@@ -109,10 +142,12 @@
     <div class="perks">
       <div class="perk">
         <div class="perk-dot"></div>
-        <span>Valid for 1 month — no renewals</span>
+        <span>Valid for 1 month, no renewals</span>
       </div>
+    </div>
 
-
+    <a class="btn-primary" href="https://asolve.me/">Back to aSolve</a>
   </div>
+  <script src="butterflies.js"></script>
 </body>
 </html>

@@ -11,7 +11,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     upgrade_button.onclick = async function checkout() {
         upgrade_button.disabled = true; 
-        const response = await fetch("http://localhost:8000/checkout", {
+        const response = await fetch("https://api.asolve.me/checkout", {
             method: "POST",
             headers: {
                 "Authorization": `Bearer ${session_id}`

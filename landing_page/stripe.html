@@ -4,30 +4,29 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>My Price Plan · Asolve</title>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="butterflies.css"/>
   <style>
-    /* ----- base (ecavt-style) ----- */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg: #060A06;
-      --surface: #0C110C;
-      --surface2: #101610;
-      --border: #1A2A1A;
-      --green: #22C55E;
-      --green-dim: #16A34A;
-      --green-glow: #22C55E18;
-      --green-light: #86EFAC;
-      --white: #F0FFF0;
-      --muted: #6B8F6B;
-      --font-display: 'Syne', sans-serif;
-      --font-body: 'Inter', sans-serif;
+      --clr-bg:          #FFF6E0;
+      --clr-surface:     #FFFDF4;
+      --clr-surface-2:   #FFEFC6;
+      --clr-border:      #1c1c1c;
+      --clr-accent:      #F5A623;
+      --clr-accent-dim:  rgba(245, 166, 35, 0.18);
+      --clr-accent-glow: rgba(245, 166, 35, 0.35);
+      --clr-text:        #2b2118;
+      --clr-text-muted:  #7d6a4c;
+      --clr-text-faint:  #b9a77f;
+      --shadow-md:       4px 4px 0 rgba(28, 28, 28, 0.16);
     }
 
     body {
-      background: var(--bg);
-      color: var(--white);
-      font-family: var(--font-body);
+      background: var(--clr-bg);
+      color: var(--clr-text);
+      font-family: 'Zen Maru Gothic', 'Inter', sans-serif;
       line-height: 1.6;
       min-height: 100vh;
       display: flex;
@@ -36,16 +35,14 @@
       padding: 2rem 1rem;
     }
 
-    /* main price plan card – ecavt inspired */
     .price-plan-ecavt {
       max-width: 820px;
       width: 100%;
-      background: var(--surface);
+      background: var(--clr-surface);
       border-radius: 2.5rem 2.5rem 2rem 2rem;
-      border: 1px solid var(--border);
-      box-shadow: 0 25px 50px -10px rgba(0, 20, 0, 0.6), 0 0 0 1px #22C55E18;
+      border: 2px solid var(--clr-border);
+      box-shadow: var(--shadow-md), 0 0 60px var(--clr-accent-dim);
       padding: 2.5rem 2rem;
-      transition: all 0.2s ease;
     }
 
     .plan-header {
@@ -53,39 +50,40 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
       margin-bottom: 2.2rem;
-      border-bottom: 2px solid var(--border);
+      border-bottom: 2px solid var(--clr-border);
       padding-bottom: 1.2rem;
     }
 
     .plan-header h1 {
-      font-family: var(--font-display);
+      font-family: 'Mochiy Pop One', sans-serif;
       font-size: 2rem;
-      font-weight: 700;
+      font-weight: 400;
       letter-spacing: -0.5px;
-      color: var(--white);
+      color: var(--clr-text);
       display: flex;
       align-items: center;
       gap: 0.7rem;
     }
 
-    .plan-header h1 i {
-      color: var(--green);
-      font-size: 1.8rem;
-      background: #22C55E1A;
-      padding: 0.5rem;
-      border-radius: 18px;
+    .plan-header h1 .mascot-mini {
+      width: 44px;
+      height: auto;
+      display: block;
     }
 
     .plan-header .badge-ecavt {
-      background: var(--green);
-      color: #020802;
-      font-weight: 700;
+      background: var(--clr-accent);
+      color: var(--clr-text);
+      border: 2px solid var(--clr-border);
+      font-family: 'Mochiy Pop One', sans-serif;
+      font-weight: 400;
       font-size: 0.72rem;
       padding: 0.35rem 1rem;
       border-radius: 40px;
       letter-spacing: 0.4px;
-      /* text-transform: uppercase; */
+      box-shadow: 3px 3px 0 rgba(28, 28, 28, 0.16);
     }
 
     .pricing-grid {
@@ -100,68 +98,70 @@
     }
 
     .plan {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 14px;
+      background: var(--clr-surface);
+      border: 2px solid var(--clr-border);
+      border-radius: 18px;
       padding: 28px 24px;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
     }
 
     .plan:hover {
-      border-color: #22C55E40;
-      box-shadow: 0 0 30px #22C55E08;
+      box-shadow: var(--shadow-md);
+      transform: translate(-2px, -2px);
     }
 
     .plan.featured {
-      border-color: var(--green-dim);
-      box-shadow: 0 0 40px #22C55E10, 0 0 0 1px #22C55E30;
-      background: #071208;
+      border-color: var(--clr-border);
+      background: var(--clr-surface-2);
+      box-shadow: var(--shadow-md), 0 0 40px var(--clr-accent-dim);
     }
 
     .plan-badge {
       display: inline-block;
-      background: var(--green);
-      color: #020802;
+      background: var(--clr-accent);
+      color: var(--clr-text);
+      border: 2px solid var(--clr-border);
+      font-family: 'Mochiy Pop One', sans-serif;
       font-size: 0.65rem;
-      font-weight: 700;
+      font-weight: 400;
       padding: 3px 12px;
       border-radius: 20px;
       margin-bottom: 16px;
-      /* text-transform: uppercase; */
       letter-spacing: 0.5px;
+      box-shadow: 2px 2px 0 rgba(28, 28, 28, 0.16);
     }
 
     .plan-name {
       font-size: 0.7rem;
       text-transform: uppercase;
       letter-spacing: 1.5px;
-      color: var(--muted);
+      color: var(--clr-text-muted);
       margin-bottom: 8px;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .plan-price {
-      font-family: var(--font-display);
+      font-family: 'Mochiy Pop One', sans-serif;
       font-size: 2.6rem;
-      font-weight: 800;
+      font-weight: 400;
       letter-spacing: -1.5px;
       margin-bottom: 4px;
-      color: var(--white);
+      color: var(--clr-text);
     }
 
     .plan-price span {
       font-size: 0.95rem;
       font-weight: 400;
-      color: var(--muted);
+      color: var(--clr-text-muted);
       letter-spacing: 0;
     }
 
     .plan-desc {
       font-size: 0.85rem;
-      color: var(--muted);
+      color: var(--clr-text-muted);
       margin-bottom: 24px;
       padding-bottom: 20px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 2px solid var(--clr-border);
       line-height: 1.6;
     }
 
@@ -172,7 +172,7 @@
 
     .plan-features li {
       font-size: 0.87rem;
-      color: var(--muted);
+      color: var(--clr-text);
       padding: 6px 0;
       display: flex;
       gap: 9px;
@@ -181,18 +181,20 @@
 
     .plan-features li::before {
       content: "✓";
-      color: var(--green);
+      color: var(--clr-accent);
       font-weight: 700;
       flex-shrink: 0;
+      -webkit-text-stroke: 1px var(--clr-border);
     }
 
     .plan-features li.no::before {
       content: "✕";
-      color: var(--border);
+      color: var(--clr-text-faint);
+      -webkit-text-stroke: 0;
     }
 
     .plan-features li.no {
-      color: #3A4A3A;
+      color: var(--clr-text-faint);
     }
 
     .plan-btn {
@@ -200,63 +202,60 @@
       text-align: center;
       margin-top: 28px;
       padding: 12px 16px;
-      border-radius: 9px;
-      font-weight: 600;
+      border-radius: 12px;
+      font-family: 'Zen Maru Gothic', sans-serif;
+      font-weight: 700;
       font-size: 0.9rem;
       text-decoration: none;
-      transition: opacity 0.2s, background 0.2s, border-color 0.2s;
-      font-family: var(--font-body);
+      transition: opacity 0.2s, background 0.2s, transform 0.1s, box-shadow 0.1s;
+      cursor: pointer;
     }
 
     .plan-btn.free {
-      border: 1px solid var(--border);
-      color: var(--muted);
+      border: 2px solid var(--clr-border);
+      color: var(--clr-text);
       background: transparent;
     }
 
     .plan-btn.free:hover {
-      border-color: var(--muted);
-      color: var(--white);
-      background: var(--surface2);
+      background: var(--clr-surface-2);
     }
 
     .plan-btn.paid {
-      background: var(--green);
-      color: #020802;
-      border: 1px solid var(--green);
-      cursor: pointer;
-      width: 100%;
-      font-family: var(--font-body);
-      font-weight: 600;
-      font-size: 0.9rem;
+      background: var(--clr-accent);
+      color: var(--clr-text);
+      border: 2px solid var(--clr-border);
+      box-shadow: 3px 3px 0 rgba(28, 28, 28, 0.16);
     }
 
     .plan-btn.paid:hover {
-      opacity: 0.85;
-      background: var(--green-dim);
-      border-color: var(--green-dim);
+      background: var(--clr-accent);
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 rgba(28, 28, 28, 0.16);
+    }
+    .plan-btn.paid:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 rgba(28, 28, 28, 0.16);
     }
     .plan-btn.paid:disabled {
       opacity: 0.5;
       cursor: not-allowed;
     }
 
-    /* optional extra text */
     .plan-footer-note {
       margin-top: 1.8rem;
       text-align: center;
       font-size: 0.8rem;
-      color: var(--muted);
-      border-top: 1px solid var(--border);
+      color: var(--clr-text-muted);
+      border-top: 2px solid var(--clr-border);
       padding-top: 1.5rem;
     }
 
     .plan-footer-note i {
-      color: var(--green);
+      color: var(--clr-accent);
       margin-right: 4px;
     }
 
-    /* small screen adjustments */
     @media (max-width: 480px) {
       .price-plan-ecavt { padding: 1.8rem 1.2rem; }
       .plan-header h1 { font-size: 1.6rem; }
@@ -267,21 +266,20 @@
 </head>
 <body>
 
-  <!-- ========== MY PRICE PLAN – ECAVT STYLE ========== -->
   <div class="price-plan-ecavt">
 
-    <!-- header -->
     <div class="plan-header">
       <h1>
-        <i>💳</i> My Price Plan
+        <div class="mascot-stage mini">
+          <img src="mascot-figure.svg" alt="aSolve mascot" class="mascot-mini">
+        </div>
+        My Price Plan
       </h1>
       <span class="badge-ecavt">aSolve</span>
     </div>
 
-    <!-- pricing grid (exactly the two cards from Asolve) -->
     <div class="pricing-grid">
 
-      <!-- Free plan -->
       <div class="plan">
         <div class="plan-name">Free</div>
         <div class="plan-price">$0 <span>/ forever</span></div>
@@ -296,14 +294,13 @@
           <li class="no">Unlimited questions</li>
           <li class="no">Priority speed</li>
         </ul>
-        <a href="#" class="plan-btn free">Add to Chrome — Free</a>
+        <a href="#" class="plan-btn free">Add to Chrome for Free</a>
       </div>
 
-      <!-- Premium plan (featured) -->
       <div class="plan featured">
         <div class="plan-badge">Most Popular</div>
         <div class="plan-name">Premium</div>
-        <div class="plan-price">$9.99 <span>/ month</span></div>
+        <div class="plan-price">$4.99 <span>/ month</span></div>
         <div class="plan-desc">For students who are serious about learning.</div>
         <ul class="plan-features">
           <li>Unlimited questions</li>
@@ -319,13 +316,11 @@
 
     </div>
 
-    <!-- extra footer note (ecavt touch) -->
     <div class="plan-footer-note">
       <i>✦</i> All plans include private & secure storage. <i>✦</i>
     </div>
   </div>
   <script src="stripe.js"></script>
-
-  <!-- small hint: the "payBtn" remains, but no stripe.js needed for this snippet -->
+  <script src="butterflies.js"></script>
 </body>
 </html>

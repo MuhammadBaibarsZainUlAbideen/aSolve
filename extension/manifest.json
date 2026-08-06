@@ -3,15 +3,16 @@
   "name": "aSolve",
   "icons": {
   "16": "16x16.png",
+  "32": "32x32.png",
   "48": "48x48.png",
-  "128": "128x128.png"
+  "128": "128x128.png",
+  "512": "512x512.png"
   },
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "AI Assitant for all of your problems that also makes the knowledge base from the conversation history",
   "permissions": ["activeTab", "storage","sidePanel","identity"],
   "host_permissions": [
     "https://api.asolve.me/*",
-    "http://localhost:8000/*",
     "<all_urls>"
   ],
   "background": {

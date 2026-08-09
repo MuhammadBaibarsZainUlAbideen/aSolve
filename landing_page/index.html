@@ -324,14 +324,17 @@
       overflow: hidden;
       border: 2px solid var(--clr-border);
       background: var(--clr-bg);
+      max-height: 520px;
     }
 
     .stair-img img {
-      width: 100%;
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      max-height: 520px;
+      width: auto;
       height: auto;
       object-fit: contain;
-      object-position: top;
-      display: block;
     }
 
     .stair-img img:nth-child(1) {

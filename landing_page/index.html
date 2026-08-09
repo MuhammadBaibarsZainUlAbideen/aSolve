@@ -324,7 +324,8 @@
       overflow: hidden;
       border: 2px solid var(--clr-border);
       background: var(--clr-bg);
-      height: 550px;
+      aspect-ratio: 16 / 10;
+      height: auto;
     }
 
     .stair-img img {
@@ -343,87 +344,6 @@
       transform: translateX(0);
       z-index: 2;
     }
-
-    .stair-img img:nth-child(2) {
-      opacity: 1;
-      transform: translateX(6%);
-      z-index: 1;
-      object-position: center;
-    }
-
-    .stair-item.active .stair-img:hover img:nth-child(1) {
-      opacity: 0;
-      transform: translateX(-6%);
-    }
-
-    .stair-item.active .stair-img:hover img:nth-child(2) {
-      opacity: 1;
-      transform: translateX(0);
-    }
-
-    .img-dots {
-      position: absolute;
-      bottom: 8px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      gap: 5px;
-      z-index: 10;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.3s ease;
-    }
-
-    .stair-item.active .stair-img:hover .img-dots { opacity: 1; }
-
-    .img-dot {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: rgba(28, 28, 28, 0.4);
-      transition: background 0.3s ease, width 0.3s ease;
-    }
-
-    .stair-item.active .stair-img:hover .img-dot:last-child {
-      background: var(--clr-accent);
-      border: 1px solid var(--clr-border);
-      width: 14px;
-      border-radius: 3px;
-    }
-
-    .stair-item.active .stair-img:hover .img-dot:first-child {
-      background: rgba(28, 28, 28, 0.25);
-    }
-
-    .img-dot:first-child {
-      background: var(--clr-accent);
-      border: 1px solid var(--clr-border);
-      width: 14px;
-      border-radius: 3px;
-    }
-
-    .stair-item.active .stair-img { cursor: pointer; }
-
-    .img-hover-hint {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      background: rgba(28, 28, 28, 0.75);
-      color: var(--clr-surface);
-      font-size: 0.65rem;
-      font-weight: 500;
-      padding: 3px 8px;
-      border-radius: 20px;
-      letter-spacing: 0.3px;
-      opacity: 0;
-      transition: opacity 0.3s ease;
-      z-index: 10;
-      pointer-events: none;
-    }
-
-    .stair-item.active .stair-img .img-hover-hint { opacity: 1; }
-
-    .stair-item.active .stair-img:hover .img-hover-hint { opacity: 0; }
 
     .stair-num {
       color: var(--clr-text-muted);
@@ -616,7 +536,7 @@
       <div class="carousel-header">
         <div class="section-label">How it works</div>
         <h2 class="section-title">From question to knowledge in seconds.</h2>
-        <p class="section-sub">See aSolve in action, every step of the way. Hover over any image to preview more.</p>
+        <p class="section-sub">See aSolve in action, every step of the way.</p>
       </div>
 
       <div class="carousel-wrapper">
@@ -625,54 +545,60 @@
           <!-- Step 1 -->
           <div class="stair-item" data-index="0">
             <div class="stair-img">
-              <img src="./icons/Home.png" alt="Ask a question, default view" />
-              <img src="./icons/1.png" alt="Ask a question, alternate view" />
-              <div class="img-hover-hint">hover to preview</div>
-              <div class="img-dots">
-                <div class="img-dot"></div>
-                <div class="img-dot"></div>
-              </div>
+              <img src="./icons/Home.png" alt="Home view — aSolve sidebar next to your question" />
             </div>
             <div class="stair-num">01</div>
             <div class="stair-text">
-              <h3>Ask your question</h3>
-              <p>Type any question or paste a screenshot. aSolve handles math equations, science problems, and general knowledge.</p>
+              <h3>Your home, your overview</h3>
+              <p>aSolve sits right beside you — the extension sidebar stays open on the side while your question is on the screen, ready to answer.</p>
             </div>
           </div>
 
           <!-- Step 2 -->
           <div class="stair-item" data-index="1">
             <div class="stair-img">
-              <img src="./icons/Topics.png" alt="Get answer, default view" />
+              <img src="./icons/1.png" alt="Question and answer inside the extension" />
             </div>
             <div class="stair-num">02</div>
             <div class="stair-text">
-              <h3>Get a clear answer</h3>
-              <p>Receive a step-by-step solution streamed instantly. Math is rendered beautifully with proper formatting.</p>
+              <h3>Ask and get your answer</h3>
+              <p>Type or paste any question into the extension and get a clear, step-by-step answer — math rendered beautifully.</p>
             </div>
           </div>
 
           <!-- Step 3 -->
           <div class="stair-item" data-index="2">
             <div class="stair-img">
-              <img src="./icons/Sub-Topics.png" alt="Knowledge base, default view" />
+              <img src="./icons/Topics.png" alt="Stored topics in your knowledge base" />
             </div>
             <div class="stair-num">03</div>
             <div class="stair-text">
               <h3>It remembers for you</h3>
-              <p>Key concepts are automatically saved to your personal knowledge base, organized by topic so you can review anytime.</p>
+              <p>Everything you solve is saved to your personal knowledge base, organized by topic so you can review anytime.</p>
             </div>
           </div>
 
           <!-- Step 4 -->
           <div class="stair-item" data-index="3">
             <div class="stair-img">
-              <img src="./icons/Facts.png" alt="Manage knowledge, default view" />
+              <img src="./icons/Sub-Topics.png" alt="Sub-topics inside a knowledge base topic" />
             </div>
             <div class="stair-num">04</div>
             <div class="stair-text">
-              <h3>Own your knowledge</h3>
-              <p>Edit topics, rename subtopics, move facts, or delete anything. Your knowledge base is yours, fully in your control.</p>
+              <h3>Explore your sub-topics</h3>
+              <p>Open any topic to see its sub-topics and related concepts — a clean map of everything you've learned.</p>
+            </div>
+          </div>
+
+          <!-- Step 5 -->
+          <div class="stair-item" data-index="4">
+            <div class="stair-img">
+              <img src="./icons/Facts.png" alt="Facts stored in your knowledge base" />
+            </div>
+            <div class="stair-num">05</div>
+            <div class="stair-text">
+              <h3>Own your facts</h3>
+              <p>Review every fact saved in your knowledge base — edit, move, or delete anything. Your knowledge is yours.</p>
             </div>
           </div>
 

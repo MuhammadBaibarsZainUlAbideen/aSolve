@@ -324,19 +324,14 @@
       overflow: hidden;
       border: 2px solid var(--clr-border);
       background: var(--clr-bg);
-      aspect-ratio: 16 / 10;
-      height: auto;
     }
 
     .stair-img img {
-      position: absolute;
-      inset: 0;
       width: 100%;
-      height: 100%;
-      object-fit: cover;
+      height: auto;
+      object-fit: contain;
       object-position: top;
       display: block;
-      transition: opacity 0.4s ease, transform 0.4s ease;
     }
 
     .stair-img img:nth-child(1) {

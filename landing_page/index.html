@@ -267,7 +267,7 @@
     }
 
     .screenshots-wrap {
-      max-width: 1100px;
+      max-width: 1320px;
       margin: 0 auto;
       padding: 100px 24px;
     }
@@ -289,29 +289,29 @@
     }
 
     .stair-item {
-      flex: 0 0 550px;
+      flex: 0 0 600px;
       background: var(--clr-surface);
       border: 2px solid var(--clr-border);
       border-radius: 20px;
       padding: 28px 22px 30px;
       transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-      opacity: 0.45;
-      transform: scale(0.78) translateY(30px);
-      filter: blur(2px);
-      will-change: transform, opacity, filter;
+      opacity: 0.8;
+      transform: translateY(24px);
+      filter: blur(0);
+      will-change: transform, opacity;
       display: flex;
       flex-direction: column;
     }
 
     .stair-item.active {
       opacity: 1;
-      transform: scale(1) translateY(0);
+      transform: translateY(0);
       filter: blur(0);
       background: var(--clr-surface);
       border-color: var(--clr-border);
       box-shadow: var(--shadow-md), 0 0 50px var(--clr-accent-dim);
-      flex: 0 0 500px;
-      padding: 34px 30px 36px;
+      flex: 0 0 820px;
+      padding: 38px 34px 40px;
       z-index: 5;
     }
 

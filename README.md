@@ -1,132 +1,66 @@
-# web_work_ai
+# aSolve
 
-![Build status](https://img.shields.io/github/actions/workflow/status/MuhammadBaibarsZainUlAbideen/web_work_ai/ci.yml?style=for-the-badge&logo=githubactions&logoColor=white&label=CI) ![GitHub stars](https://img.shields.io/github/stars/MuhammadBaibarsZainUlAbideen/web_work_ai?style=for-the-badge&logo=github) ![GitHub forks](https://img.shields.io/github/forks/MuhammadBaibarsZainUlAbideen/web_work_ai?style=for-the-badge&logo=github) ![GitHub issues](https://img.shields.io/github/issues/MuhammadBaibarsZainUlAbideen/web_work_ai?style=for-the-badge&logo=github) ![Last commit](https://img.shields.io/github/last-commit/MuhammadBaibarsZainUlAbideen/web_work_ai?style=for-the-badge&logo=github)
+Meet your browser study buddy. aSolve lives in the side panel of Chrome, answers your math, science, and text questions, and then quietly builds a personal knowledge base from everything you ask. Nothing you learn ever slips away.
 
-## 📑 Table of Contents
+![aSolve in action](assets/demo.gif)
 
-- [Description](#description)
-- [Tech Stack](#tech-stack)
-- [Architecture](#architecture)
-- [Quick Start](#quick-start)
-- [Key Dependencies](#key-dependencies)
-- [Project Structure](#project-structure)
-- [Development Setup](#development-setup)
-- [Contributors](#contributors)
-- [Contributing](#contributing)
+## What does it do
 
-## 📝 Description
+You are working on a problem and get stuck. You open aSolve and ask. Within moments you get a clear, step by step answer with the math rendered properly, not pasted as ugly plain text.
 
-web_work_ai — a backend api built with FastAPI, PostgreSQL, Python, Redis.
+But the magic happens after the answer. aSolve watches what you ask and turns it into knowledge you own:
 
-## 🛠️ Tech Stack
+* **Topics** are the big subjects you study.
+* **Sub topics** are the smaller pieces inside each topic.
+* **Facts** are the actual things you learned, saved as short notes.
 
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white) ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white) ![Redis](https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white)
+Open your knowledge base anytime to review what you know, rename a topic, move a fact, or delete something you no longer need. It is all yours.
 
-**Notable libraries:** NumPy, OpenAI, Uvicorn
+## The landing page
 
-## ⚡ Quick Start
+The repo includes a landing page with a calm butterfly animation that flies around the screen. A carousel walks through the extension with real screenshots, from the home view to asking a question, then to topics, sub topics, and facts.
 
-```bash
+## How it is built
 
-# 1. Clone the repository
-git clone https://github.com/MuhammadBaibarsZainUlAbideen/web_work_ai.git
+The whole thing is three parts talking to each other.
 
-# 2. Create & activate a virtualenv
-python -m venv venv && source venv/bin/activate
+* The **backend** is a FastAPI service that calls Azure OpenAI for answers, stores your knowledge base in PostgreSQL, and uses Redis to keep free users honest with rate limits.
+* The **extension** is a plain Manifest V3 Chrome extension. It uses KaTeX for beautiful math and marked for markdown. Login happens through Google OAuth, and paid plans run on Stripe.
+* The **landing page** is a single page site with the butterflies and a stripe payment flow.
 
-# 3. Install dependencies
+## Project layout
+
+```
+backend/       FastAPI API, database, embeddings, auth, and Stripe
+extension/     the Chrome extension that runs in the side panel
+landing_page/  the marketing site with the butterflies
+```
+
+## Run it yourself
+
+Backend
+
+```
+python -m venv venv
+venv\Scripts\activate
 pip install -r requirements.txt
-
-# Run the API
-uvicorn main:app --reload
+uvicorn backend.server:app --reload
 ```
 
-## 📁 Project Structure
+You will need a `.env` file with your Azure OpenAI key, database URL, Stripe keys, and Google OAuth credentials. The backend expects a PostgreSQL database and a Redis instance.
 
-```
-.
-├── backend
-│   ├── __init__.py
-│   ├── building_embeding_text.py
-│   ├── data_base.py
-│   ├── helper_function.py
-│   ├── redis_verification.py
-│   ├── server.py
-│   ├── session.py
-│   └── stripe_routes.py
-├── extension
-│   ├── 128x128.png
-│   ├── 16x16.png
-│   ├── 32x32.png
-│   ├── 48x48.png
-│   ├── Auth.js
-│   ├── Premium_Manage.js
-│   ├── Refrsh_token.js
-│   ├── Terms_of_services.js
-│   ├── background.js
-│   ├── content.js
-│   ├── dropdown.js
-│   ├── editcrumbs.js
-│   ├── getStoredCrumbs.js
-│   ├── goPremimum_overly.js
-│   ├── logout.js
-│   ├── manage_subscrption.js
-│   ├── manifest.json
-│   ├── popup.html
-│   ├── popup.js
-│   ├── reloadExtension.js
-│   ├── send_message.js
-│   ├── solve_endpoint.js
-│   └── style.css
-├── landing_page
-│   ├── cancel.html
-│   ├── icons
-│   │   ├── Sub-topics.png
-│   │   ├── Topics.png
-│   │   ├── fact 1.png
-│   │   ├── facts.png
-│   │   ├── gear.png
-│   │   ├── image 2.png
-│   │   ├── image1.png
-│   │   ├── step 1.png
-│   │   └── step2.png
-│   ├── index.html
-│   ├── stripe.html
-│   ├── stripe.js
-│   └── success.html
-└── requirements.txt
-```
+Extension
 
-## 🛠️ Development Setup
+Open `chrome://extensions`, enable developer mode, and load the `extension` folder. The extension talks to the backend, so point the host permissions at your local API while developing.
 
-### Python
-1. Install Python (v3.10+ recommended)
-2. `python -m venv venv && source venv/bin/activate`  (Windows: `venv\Scripts\activate`)
-3. `pip install -r requirements.txt`
+Landing page
 
-## 👥 Contributors
+Open `landing_page/index.html` in a browser or serve the folder with any static file server.
 
-Thanks to everyone who has contributed to this project:
+## Deployment
 
-<p align="left">
-<a href="https://github.com/MuhammadBaibarsZainUlAbideen" title="MuhammadBaibarsZainUlAbideen"><img src="https://avatars.githubusercontent.com/u/228825694?v=4&s=64" width="64" height="64" alt="MuhammadBaibarsZainUlAbideen" style="border-radius:50%" /></a>
-</p>
+A GitHub Actions workflow builds the app and deploys it to Azure Web App whenever you push to main. Everything ships from this one repo.
 
-[See the full list of contributors →](https://github.com/MuhammadBaibarsZainUlAbideen/web_work_ai/graphs/contributors)
+## Contributing
 
-## 👥 Contributing
-
-Contributions are welcome! Here's the standard flow:
-
-1. **Fork** the repository
-2. **Clone** your fork: `git clone https://github.com/MuhammadBaibarsZainUlAbideen/web_work_ai.git`
-3. **Branch**: `git checkout -b feature/your-feature`
-4. **Commit**: `git commit -m 'feat: add some feature'`
-5. **Push**: `git push origin feature/your-feature`
-6. **Open** a pull request
-
-Please follow the existing code style and include tests for new behavior where applicable.
-
----
-
-
+Found a bug, or have an idea for a better study flow? Open an issue or send a pull request. Try to keep the style close to what is already here.

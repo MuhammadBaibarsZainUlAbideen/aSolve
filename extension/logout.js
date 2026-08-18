@@ -55,7 +55,6 @@ document.getElementById("Logout").addEventListener('click', async function () {
     if (data.logout === "true") {
         chrome.storage.local.remove(["Access_token", "Refresh_token"]);
         showToast("Logged out successfully");
-        // login1.style.display = "block";
     }
 });
 

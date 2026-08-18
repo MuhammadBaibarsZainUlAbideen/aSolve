@@ -13,7 +13,6 @@ export async function goPremiumOverlay(config = {}) {
 
   const overlay = document.getElementById("premiumOverlay");
 
-  // Update content dynamically
   overlay.querySelector(".overlay-title").textContent = title;
   overlay.querySelector(".overlay-sub").textContent = subtitle;
   overlay.querySelector(".overlay-perks").innerHTML = perks

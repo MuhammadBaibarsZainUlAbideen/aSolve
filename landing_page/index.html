@@ -42,7 +42,6 @@
     ::-webkit-scrollbar-track { background: var(--clr-bg); }
     ::-webkit-scrollbar-thumb { background: var(--clr-text-faint); border-radius: 4px; }
 
-    /* NAV */
     nav {
       display: flex;
       justify-content: space-between;
@@ -121,7 +120,6 @@
       padding: 4px 10px;
     }
 
-    /* HERO */
     .hero {
       max-width: 820px;
       margin: 0 auto;
@@ -224,7 +222,6 @@
 
     .btn-secondary:hover { background: var(--clr-surface-2); }
 
-    /* SECTION SHARED */
     .section-wrap {
       max-width: 980px;
       margin: 0 auto;
@@ -260,7 +257,6 @@
 
     .divider { border: none; border-top: 2px solid var(--clr-border); }
 
-    /* SCREENSHOTS HORIZONTAL STAIRCASE CAROUSEL */
     #screenshots {
       background: var(--clr-surface-2);
       overflow: hidden;
@@ -315,7 +311,6 @@
       z-index: 5;
     }
 
-    /* ── IMAGE GALLERY ── */
     .stair-img {
       width: 100%;
       margin-bottom: 18px;
@@ -413,7 +408,6 @@
       border-radius: 6px;
     }
 
-    /* LEGAL */
     .legal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
 
     @media (max-width: 620px) { .legal-grid { grid-template-columns: 1fr; } }
@@ -436,7 +430,6 @@
 
     .legal-block ul { padding-left: 16px; }
 
-    /* FINAL CTA */
     .final-cta {
       text-align: center;
       padding: 110px 24px;
@@ -454,7 +447,6 @@
 
     .final-cta p { color: var(--clr-text-muted); margin-bottom: 38px; font-size: 1rem; }
 
-    /* FOOTER */
     footer {
       border-top: 2px solid var(--clr-border);
       padding: 26px 48px;
@@ -472,7 +464,6 @@
     .footer-links a { color: var(--clr-text-muted); text-decoration: none; font-size: 0.8rem; transition: color 0.2s; }
     .footer-links a:hover { color: var(--clr-text); }
 
-    /* MOBILE */
     @media (max-width: 768px) {
       nav { padding: 0 20px; }
       .nav-links { display: none; flex-direction: column; position: absolute; top: 64px; left: 0; right: 0; background: var(--clr-bg); border-bottom: 2px solid var(--clr-border); padding: 20px 24px; gap: 20px; }
@@ -495,7 +486,6 @@
 </head>
 <body>
 
-  <!-- NAV -->
   <nav>
     <a href="#" class="logo">
       <div class="mascot-stage mini">
@@ -511,7 +501,6 @@
     <button class="nav-toggle" id="navToggle">☰</button>
   </nav>
 
-  <!-- HERO -->
   <section class="hero" id="home">
     <div class="mascot-stage">
       <img src="mascot-figure.svg" alt="aSolve mascot" class="hero-mascot">
@@ -528,7 +517,6 @@
     </div>
   </section>
 
-  <!-- SCREENSHOTS HORIZONTAL STAIRCASE CAROUSEL -->
   <section id="screenshots">
     <div class="screenshots-wrap">
       <div class="carousel-header">
@@ -540,7 +528,6 @@
       <div class="carousel-wrapper">
         <div class="carousel-track" id="carouselTrack">
 
-          <!-- Step 1 -->
           <div class="stair-item" data-index="0">
             <div class="stair-img">
               <img src="./icons/Home.png?v=2" alt="Home view showing the aSolve sidebar next to your question" />
@@ -552,7 +539,6 @@
             </div>
           </div>
 
-          <!-- Step 2 -->
           <div class="stair-item" data-index="1">
             <div class="stair-img">
               <img src="./icons/1.png?v=2" alt="Question and answer inside the extension" />
@@ -564,7 +550,6 @@
             </div>
           </div>
 
-          <!-- Step 3 -->
           <div class="stair-item" data-index="2">
             <div class="stair-img">
               <img src="./icons/Topics.png?v=2" alt="Stored topics in your knowledge base" />
@@ -576,7 +561,6 @@
             </div>
           </div>
 
-          <!-- Step 4 -->
           <div class="stair-item" data-index="3">
             <div class="stair-img">
               <img src="./icons/Sub-topics.png?v=3" alt="Sub-topics inside a knowledge base topic" />
@@ -588,7 +572,6 @@
             </div>
           </div>
 
-          <!-- Step 5 -->
           <div class="stair-item" data-index="4">
             <div class="stair-img">
               <img src="./icons/facts.png?v=3" alt="Facts stored in your knowledge base" />
@@ -603,20 +586,17 @@
         </div>
       </div>
 
-      <!-- Navigation -->
       <div class="carousel-nav">
         <button class="nav-btn" id="prevBtn" disabled>← Back</button>
         <button class="nav-btn" id="nextBtn">Next →</button>
       </div>
 
-      <!-- Dots -->
       <div class="carousel-dots" id="carouselDots"></div>
     </div>
   </section>
 
   <hr class="divider" />
 
-  <!-- PRIVACY & TERMS -->
   <section id="privacy">
     <div class="section-wrap">
       <div class="section-label">Legal</div>
@@ -661,14 +641,12 @@
     </div>
   </section>
 
-  <!-- FINAL CTA -->
   <section class="final-cta">
     <h2>Start solving smarter.</h2>
     <p>Free to install. No credit card required.</p>
     <a href="https://chromewebstore.google.com/detail/asolve/kidcpcaelmckfcganmlohooemhpgnamp?hl=en-US&utm_source=ext_sidebar"  class="btn-primary">Add to Chrome for Free</a>
   </section>
 
-  <!-- FOOTER -->
   <footer>
     <p>© 2025 aSolve. All rights reserved.</p>
     <div class="footer-links">
@@ -679,7 +657,6 @@
   </footer>
 
   <script>
-    /* Mobile nav toggle */
     document.getElementById('navToggle').addEventListener('click', () => {
       document.getElementById('navLinks').classList.toggle('open');
     });
@@ -690,7 +667,6 @@
       });
     });
 
-    /* ========== STAIRCASE CAROUSEL ========== */
     (function() {
       const track = document.getElementById('carouselTrack');
       const items = Array.from(track.children);
@@ -701,7 +677,6 @@
       let currentIndex = 0;
       let isAnimating = false;
 
-      /* Create nav dots */
       items.forEach((_, index) => {
         const dot = document.createElement('button');
         dot.className = 'dot-indicator' + (index === 0 ? ' active' : '');

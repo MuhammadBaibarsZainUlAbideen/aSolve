@@ -72,8 +72,6 @@ solveBtn.onclick = async function() {
             
             coordinates = response.coords;
             
-            // Take screenshot and crop HERE before sending to background
-            
             try {
                 croppedBase64 = await captureAndCropImage(coordinates);
                     if (croppedBase64) {

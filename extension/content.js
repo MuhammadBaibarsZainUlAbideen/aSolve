@@ -1,7 +1,6 @@
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     if (message.action === "startSnip") {
-        
-        // --- Create overlay ---
+
         const overlay = document.createElement("div")
         overlay.style.cssText = `
             position: fixed;
@@ -13,7 +12,6 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         `
         document.body.appendChild(overlay)
 
-        
         const selectionBox = document.createElement("div")
         selectionBox.style.cssText = `
             position: fixed;
@@ -28,7 +26,6 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
         let startX, startY, isDrawing = false
 
-        
         overlay.addEventListener("mousedown", (e) => {
             isDrawing = true
             startX = e.clientX
@@ -40,7 +37,6 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
             selectionBox.style.height = "0px"
         })
 
-       
         overlay.addEventListener("mousemove", (e) => {
             if (!isDrawing) return
 
@@ -62,7 +58,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         overlay.addEventListener("mouseup", (e) => {
             isDrawing = false
 
-            const dpr = window.devicePixelRatio || 1  
+                        const dpr = window.devicePixelRatio || 1  
 
             const x = parseInt(selectionBox.style.left)
             const y = parseInt(selectionBox.style.top)
@@ -70,7 +66,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
             const height = parseInt(selectionBox.style.height)
 
            
-            overlay.remove()
+             overlay.remove()
             selectionBox.remove()
 
             sendResponse({
@@ -83,7 +79,6 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
             })
         })
 
-        
         document.addEventListener("keydown", (e) => {
             if (e.key === "Escape") {
                 overlay.remove()
@@ -92,6 +87,6 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
             }
         }, { once: true })
 
-        return true  
+        return true
     }
 })

@@ -1,5 +1,4 @@
 import { chatHistory } from './send_message.js';
-// let element = document.getElementById("LS");
 var solveBtn = document.getElementById("solve");
 var approveBtn = document.getElementById("approve");
 var resultDiv = document.getElementById("result");
@@ -57,12 +56,6 @@ loginBtn.addEventListener("click", () => {
     overlay.classList.remove("hidden");
     termsSource = "login"
 });
-
-
-
-// termsBtn.addEventListener("click", () => {
-//     overlay.classList.remove("hidden");
-// });
 
 
 

@@ -1,5 +1,6 @@
 import {getStoredCrumbs} from "./getStoredCrumbs.js"
 import { editCrumbs } from "./editcrumbs.js";
+import { track } from "./track.js";
 const gearBtn = document.getElementById("gearBtn");
 const dropdown = document.getElementById("settingsDropdown");
 let memoryData = [];
@@ -134,7 +135,7 @@ document.getElementById("editModeBtn").addEventListener("click", () => {
 });
 
 document.getElementById("memoryBtn").addEventListener("click", async() => {
-
+    track("memory_opened");
     const data = await getStoredCrumbs(); 
 
     await openMemory(data);

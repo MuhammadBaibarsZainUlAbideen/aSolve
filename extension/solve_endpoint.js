@@ -1,5 +1,6 @@
 import {sending_Refresh_token} from "./Refrsh_token.js"
 import { chatHistory } from './send_message.js';
+import { track } from './track.js';
 let streamingMessageDiv = null;
 
 export let forceStore = false;
@@ -66,7 +67,8 @@ export async function get_solve_endpoint(request){
 }
 
 async function getdata(access_token,body){
-    let data =  await fetch("https://api.asolve.me/solve",{
+    track("solve_sent");
+    let data =  await fetch(API_URL + "/solve",{
         method:"POST",
         headers: {
             "Content-Type": "application/json",
@@ -76,6 +78,7 @@ async function getdata(access_token,body){
 
     })
     let dataJsonConversion = await data_type(data)
+    track("solve_completed");
     return dataJsonConversion
 
 }

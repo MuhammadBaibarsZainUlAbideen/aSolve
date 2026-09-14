@@ -6,7 +6,7 @@ from openai import OpenAI
 import os
 from dotenv import load_dotenv
 from pylatexenc.latex2text import LatexNodes2Text
-from  backend.data_base import  init_db,Inserting,Get,refresh_token,extracting_data,getting_user,updating_refresh_token,deleting_everything,inserting_payment,increment_tries,get_tries,get_payment,payment_status,get_payment,stroing_embedings,stroing_question,printing_crumbs_embeddings,printing_crumbs,printing_crumbs_embedding_froentend,get_topics, Editing_crumbs
+from  backend.data_base import  init_db,Inserting,Get,refresh_token,extracting_data,getting_user,updating_refresh_token,deleting_everything,inserting_payment,increment_tries,get_tries,get_payment,payment_status,get_payment,stroing_embedings,stroing_question,printing_crumbs_embeddings,printing_crumbs,printing_crumbs_embedding_froentend,get_topics, Editing_crumbs,log_event,count_crumbs
 from openai import AsyncAzureOpenAI
 import jwt
 from jwt import ExpiredSignatureError, InvalidTokenError
@@ -76,6 +76,8 @@ class RefreshTokenRequest(BaseModel):
     Refresh_token: str
 class EditedCrumbs(BaseModel):
     message:dict
+class Event(BaseModel):
+    event: str
 
 
 async def store_raw_fallback(user_id, question, answer):
@@ -337,6 +339,20 @@ async def get(authorization: str = Header(None)):
 
 
 
+@app.get("/crumbs/count")
+async def crumb_count(authorization: str = Header(None)):
+    global our_secret_key
+    token = (authorization or "").replace("Bearer ", "")
+    try:
+        payload = jwt.decode(token, our_secret_key, algorithms=["HS256"])
+        user_id = payload["key"]
+        n = await count_crumbs(user_id)
+        return {"Count": n}
+    except ExpiredSignatureError:
+        return {"logout": "false", "reason": "token_expired"}
+    except InvalidTokenError:
+        return {"logout": "false", "reason": "invalid_token"}
+
 @app.post("/get")
 async def get(data:Geti):
     global our_secret_key
@@ -402,6 +418,20 @@ async def logout(authorization: str = Header(None)):
     
     except InvalidTokenError:
         return {"logout": "false", "reason": "invalid_token"}
+    
+
+@app.post("/events")
+async def track_event(ev: Event, authorization: str = Header(None)):
+    user_id = None
+    token = (authorization or "").replace("Bearer ", "")
+    if token:
+        try:
+            payload = jwt.decode(token, our_secret_key, algorithms=["HS256"])
+            user_id = payload["key"]
+        except (ExpiredSignatureError, InvalidTokenError):
+            user_id = None
+    await log_event(user_id, ev.event)
+    return {"ok": True}
     
 
 # @app.get("/admin")

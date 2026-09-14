@@ -121,11 +121,13 @@ async def webhook(request: Request):
 
 @router.post("/billing-portal")
 async def billing_portal(authorization: str = Header(None)):
-    token = authorization.replace("Bearer ", "")
+    token = (authorization or "").replace("Bearer ", "")
     try:
         payload = jwt.decode(token, our_secret_key, algorithms=["HS256"])
     except ExpiredSignatureError:
         return {"logout": "false", "reason": "token_expired"}
+    except InvalidTokenError:
+        return {"error": "invalid_token"}
     user_id = payload["key"]
     row = await get_subscrption(user_id)
 
@@ -142,12 +144,14 @@ async def billing_portal(authorization: str = Header(None)):
 
 @router.get("/subscription-status")
 async def subscription_status(authorization: str = Header(None)):
-    token = authorization.replace("Bearer ", "")
+    token = (authorization or "").replace("Bearer ", "")
     try:
         payload = jwt.decode(token, our_secret_key, algorithms=["HS256"])
     except ExpiredSignatureError:
         return {"logout": "false", "reason": "token_expired"}
-    
+    except InvalidTokenError:
+        return {"is_premium": False}
+
     user_id = payload["key"]
     row = await get_subscrption(user_id)
 

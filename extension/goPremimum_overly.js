@@ -1,7 +1,7 @@
 export async function goPremiumOverlay(config = {}) {
   const {
     title = "Upgrade to Premium",
-    subtitle = "You've reached your free limit. Unlock unlimited access to keep going.",
+    subtitle = "You've used your 50 free questions. Upgrade to keep studying.",
     perks = [
       "Unlimited AI solves",
       "Priority response speed",

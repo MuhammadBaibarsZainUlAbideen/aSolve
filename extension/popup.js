@@ -4,6 +4,7 @@ import { chatHistory } from './send_message.js';
 import { goPremiumOverlay } from './goPremimum_overly.js'
 import { addImage } from "./send_message.js";
 import { get_solve_endpoint, setForceStore } from "./solve_endpoint.js"
+import { track } from './track.js'
 
 var solveBtn = document.getElementById("solve");
 var resultDiv = document.getElementById("result");
@@ -207,6 +208,7 @@ solveBtn.onclick = async function() {
 };
 
 redirect.onclick = async () => {
+    track("upgrade_clicked");
     const result = await chrome.storage.local.get(["Access_token"]);
     let accessToken = result.Access_token;
 
@@ -232,7 +234,7 @@ redirect.onclick = async () => {
 
 async function callCheckout(token) {
     
-    const response = await fetch("https://api.asolve.me/create-session", {
+    const response = await fetch(API_URL + "/create-session", {
         method: "POST",
         headers: { "Authorization": `Bearer ${token}` }
     });
@@ -245,7 +247,7 @@ async function refreshAccessToken() {
     const result = await chrome.storage.local.get(["Refresh_token"]);
     const Refresh_token = result.Refresh_token;
     
-    const response = await fetch("https://api.asolve.me/refresh_token", {
+    const response = await fetch(API_URL + "/refresh_token", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ Refresh_token: Refresh_token })

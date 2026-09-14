@@ -1,7 +1,8 @@
 import { sending_Refresh_token } from './Refrsh_token.js'
 import { goPremiumOverlay } from './goPremimum_overly.js'
 import { get_solve_endpoint, forceStore } from './solve_endpoint.js'
-import { getStoredCrumbs } from './getStoredCrumbs.js'
+import { getCrumbCount } from './getStoredCrumbs.js'
+import { track } from './track.js'
 
 const chatBox = document.getElementById("chatBox");
 const chatInput = document.getElementById("chatInput");
@@ -60,13 +61,10 @@ async function handleSend(){
 
     const shouldForceSave = forceStore;
     let beforeCount = null;
-    if (shouldForceSave) {
-        try {
-            const crumbs = await getStoredCrumbs();
-            beforeCount = crumbs ? crumbs.length : null;
-        } catch (e) {
-            beforeCount = null;
-        }
+    try {
+        beforeCount = await getCrumbCount();
+    } catch (e) {
+        beforeCount = null;
     }
 
     addMessage("user", text);
@@ -78,39 +76,42 @@ async function handleSend(){
 
 
     const aiReply = await getAIResponse(text);
+    solveBtn.disabled = false;
+    sendBtn.disabled = false;
     if (aiReply == "stream_true"){
-        solveBtn.disabled = false;
-        sendBtn.disabled = false;
-        if (shouldForceSave) confirmForceSave(beforeCount);
+        confirmSave(beforeCount, shouldForceSave);
         return;
     }
     if (aiReply !== null) {
         addMessage("ai", aiReply);
-        solveBtn.disabled = false;
-        sendBtn.disabled = false;
         chatHistory.push({ role: "assistant", content: aiReply });
-        if (shouldForceSave) confirmForceSave(beforeCount);
+        confirmSave(beforeCount, shouldForceSave);
     }
 
 };
 
-async function confirmForceSave(beforeCount){
+async function confirmSave(beforeCount, forceSave){
     if (beforeCount === null) return;
+    const saved = await pollSavedCount(beforeCount);
+    if (saved) {
+        if (!forceSave) track("fact_saved");
+        showToast("Saved to your knowledge base");
+    }
+}
+
+async function pollSavedCount(beforeCount){
     let afterCount = beforeCount;
-    for (let i = 0; i < 6; i++) {
+    for (let i = 0; i < 3; i++) {
         await new Promise(res => setTimeout(res, 1400));
         try {
-            const crumbs = await getStoredCrumbs();
-            afterCount = crumbs ? crumbs.length : afterCount;
+            const n = await getCrumbCount();
+            if (n !== null) afterCount = n;
         } catch (e) {}
         if (afterCount > beforeCount) break;
     }
-    if (afterCount > beforeCount) {
-        showToast("Saved to knowledge base");
-    } else {
-        showToast("Not saved - is the backend updated?");
-    }
+    return afterCount > beforeCount;
 }
+
 async function getAIResponse(input) {
 
     let apiResponse = await get_solve_endpoint( { action: "sendMessage", message: [input,chatHistory] })

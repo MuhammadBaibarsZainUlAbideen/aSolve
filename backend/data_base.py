@@ -24,6 +24,28 @@ async def init_db():
         statement_cache_size=0,
         ssl="require"
     )
+
+    async with pool.acquire() as conn:
+        await conn.execute("""
+            CREATE TABLE IF NOT EXISTS analytics_events (
+                id BIGSERIAL PRIMARY KEY,
+                user_id TEXT,
+                event TEXT,
+                created_at TIMESTAMP
+            );
+        """)
+
+async def log_event(user_id, event):
+    async with pool.acquire() as conn:
+        await conn.execute("""
+            INSERT INTO analytics_events (user_id, event, created_at)
+            VALUES ($1, $2, $3)
+        """, user_id, event, datetime.now(timezone.utc).replace(tzinfo=None))
+
+async def count_crumbs(user_id):
+    async with pool.acquire() as conn:
+        data = await conn.fetchval("SELECT COUNT(*) FROM crumbs WHERE user_id = $1", user_id)
+        return data
 async def Tables():
     async with pool.acquire() as conn:
         await conn.execute("""

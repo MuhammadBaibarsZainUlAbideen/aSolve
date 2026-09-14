@@ -1,4 +1,5 @@
 import { chatHistory } from './send_message.js';
+import { track } from './track.js';
 var solveBtn = document.getElementById("solve");
 var approveBtn = document.getElementById("approve");
 var resultDiv = document.getElementById("result");
@@ -21,13 +22,14 @@ async function storingLocal(token){
     }catch(error){
     }
     setTimeout(() => location.reload(), 1000);
+    track("login_success");
     
     solveBtn.disabled=false;
     approveBtn.disabled=false;
 }
 
 async function sendingBakcend(jsObject){
-    const sending = await fetch("https://api.asolve.me/get",{
+    const sending = await fetch(API_URL + "/get",{
         method:"POST",
         headers:{"Content-Type": "application/json"},
         body:JSON.stringify({Auth:jsObject})

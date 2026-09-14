@@ -10,7 +10,7 @@ export async function sending_Refresh_token(message){
 
 
 
-        const sending_refresh_token = await fetch("https://api.asolve.me/refresh_token",{
+        const sending_refresh_token = await fetch(API_URL + "/refresh_token",{
             method:"POST",
             headers:{"Content-Type":"application/json"},
             body: JSON.stringify({Refresh_token:Refresh_token})

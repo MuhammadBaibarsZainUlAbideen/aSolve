@@ -2,6 +2,7 @@ let resulElementtDiv = document.getElementById("result");
 document.addEventListener("DOMContentLoaded",async function(){
     let result = await chrome.storage.local.get(["Access_token"]);
     let access_token = result.Access_token;
+    if (!access_token) return;
     let data = await Check_request(access_token);
     if (data.reason === "token_expired") {
         access_token = await refreshAccessToken();
@@ -21,6 +22,7 @@ document.addEventListener("DOMContentLoaded",async function(){
 export async function relaoad() {
     let result = await chrome.storage.local.get(["Access_token"]);
     let access_token = result.Access_token;
+    if (!access_token) return;
     let data = await Check_request(access_token);
     if (data.reason === "token_expired") {
         access_token = await refreshAccessToken();
@@ -35,7 +37,7 @@ export async function relaoad() {
     
 }
 async function Check_request(access_token) {
-    const response = await fetch("https://api.asolve.me/subscription-status", {
+    const response = await fetch(API_URL + "/subscription-status", {
         method: "GET",
         headers: {
             "Authorization": `Bearer ${access_token}`
@@ -47,7 +49,7 @@ async function refreshAccessToken() {
     const result = await chrome.storage.local.get(["Refresh_token"]);
     const refresh_token = result.Refresh_token;
 
-    const response = await fetch("https://api.asolve.me/refresh_token", {
+    const response = await fetch(API_URL + "/refresh_token", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ Refresh_token: refresh_token })
